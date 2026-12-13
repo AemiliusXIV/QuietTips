@@ -22,8 +22,8 @@ town but keep them during a fight (or the other way round).
 
 On top of that:
 
-- **Duty override**: while you're inside an instance you can force tooltips to always
-  show, always hide, or just keep following the combat rules.
+- **Duty override**: while you're inside an instance you can stop hiding anything,
+  always hide, or just keep following the combat rules.
 - **Inventory exception**: whenever an Inventory, Armoury Chest or Character window is
   open, hidden tooltips come back automatically so you can still inspect gear. This
   always takes priority.
@@ -38,8 +38,10 @@ arrives as a toast or a chat message, whichever you pick in the settings.
 
 Rather than intercepting anything, the plugin flips the game's own UI options
 (`Display Action Help`, `Display Item Help`, `Pop-up Help`, `Cross Hotbar hints`) to
-match your rules as combat, duty and menu state change. Your original settings are
-captured on login and restored when the plugin is disabled or unloaded.
+match your rules as combat, duty and menu state change. It only touches an option when
+it starts or stops hiding it. Your own value is noted at that point and put back
+afterwards, and also when you disable the plugin, unload it or log out. Options it
+isn't hiding stay exactly as you set them in the game.
 
 ## Heads up
 

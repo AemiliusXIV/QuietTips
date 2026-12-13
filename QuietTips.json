@@ -19,8 +19,8 @@
   "DalamudApiLevel": 15,
   "LoadRequiredState": 0,
   "LoadSync": false,
-  "CanUnloadAsync": true,
+  "CanUnloadAsync": false,
   "LoadPriority": 0,
   "AcceptsFeedback": true,
-  "Changelog": "Fixed a bug where logging out with the plugin active could permanently overwrite your tooltip settings with the plugin's hidden values."
+  "Changelog": "Turning the plugin off now hands your tooltip settings straight back, so you can change them in the game's settings again without relogging. Tooltips the plugin isn't hiding keep your own setting instead of being switched on. If the game crashes while tooltips are hidden, your settings are put back the next time you log in. Tooltips also hide again properly after closing the inventory."
 }

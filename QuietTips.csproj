@@ -1,7 +1,7 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
 
   <PropertyGroup>
-    <Version>1.0.2.0</Version>
+    <Version>1.0.3.0</Version>
     <Description>Hide action, item, pop-up and crossbar tooltips on your own terms: separately in and out of combat, with a duty override and an exception that brings them back while an inventory or character window is open.</Description>
     <PackageProjectUrl>https://github.com/AemiliusXIV/QuietTips</PackageProjectUrl>
     <Nullable>enable</Nullable>
@@ -10,7 +10,8 @@
   </PropertyGroup>
 
   <!-- Auto-deploy to Dalamud's customPlugins folder after every build -->
-  <Target Name="DeployToCustomPlugins" AfterTargets="Build">
+  <!-- Runs after the packager, which is what writes the manifest json -->
+  <Target Name="DeployToCustomPlugins" AfterTargets="DefaultDalamudPackagerDebug;DefaultDalamudPackagerRelease">
     <PropertyGroup>
       <_CustomPluginsDir>$(APPDATA)\XIVLauncher\customPlugins\QuietTips</_CustomPluginsDir>
     </PropertyGroup>

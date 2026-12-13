@@ -7,7 +7,7 @@ using Dalamud.Interface.Windowing;
 
 namespace QuietTips.Windows;
 
-public sealed class ConfigWindow : Window, IDisposable
+public sealed class ConfigWindow : Window
 {
     private readonly Plugin plugin;
     private Configuration Config => plugin.Config;
@@ -22,8 +22,6 @@ public sealed class ConfigWindow : Window, IDisposable
         Size = new Vector2(460, 520);
         SizeCondition = ImGuiCond.FirstUseEver;
     }
-
-    public void Dispose() { }
 
     public override void Draw()
     {
@@ -81,7 +79,8 @@ public sealed class ConfigWindow : Window, IDisposable
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip(
                 "Follow combat rules: inside instances the in/out-of-combat toggles still apply.\n" +
-                "Always show / Always hide: overrides those toggles while you're bound by a duty.");
+                "Always show: nothing gets hidden while you're bound by a duty.\n" +
+                "Always hide: everything you've ticked above stays hidden for the whole duty.");
 
         DrawSectionHeader("Exception");
         var showInMenus = Config.ShowInInventoryMenus;
@@ -107,7 +106,8 @@ public sealed class ConfigWindow : Window, IDisposable
         }
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip(
-                "Shows the in-game splash notification when the plugin is toggled on or off via command.\n" +
+                "Shows the in-game splash notification when the plugin is switched on or off from the\n" +
+                "command or the server info bar.\n" +
                 "When off, a chat message is shown instead.");
 
         var showBar = Config.ShowStatusBarIcon;

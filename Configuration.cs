@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Dalamud.Configuration;
 using Dalamud.Plugin;
 
@@ -46,14 +47,20 @@ public class Configuration : IPluginConfiguration
     public DutyOverride DutyBehaviour { get; set; } = DutyOverride.FollowCombat;
 
     /// <summary>
-    /// When true, any tooltip hidden by the rules above is forced back on while an
-    /// inventory / armoury / character window is open, so gear can be inspected.
+    /// When true, the plugin stops hiding anything while an inventory / armoury /
+    /// character window is open, so gear can be inspected. Each tooltip goes back to
+    /// the player's own game setting.
     /// </summary>
     public bool ShowInInventoryMenus { get; set; } = true;
 
     // Toggle feedback
     public bool ShowToastOnToggle { get; set; } = true;
     public bool ShowStatusBarIcon { get; set; } = false;
+
+    // The player's own values for options the plugin is hiding right now, per
+    // character (content id). Kept on disk so a crash or forced close can't leave
+    // them switched off for good; the next login puts them back.
+    public Dictionary<ulong, Dictionary<string, bool>> HiddenOriginals { get; set; } = new();
 
     [NonSerialized]
     private IDalamudPluginInterface? pluginInterface;
