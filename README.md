@@ -8,7 +8,7 @@ actually need them.
 
 1. In-game, open **ESC → Dalamud Settings → Experimental → Custom Plugin Repositories** and add:
    ```
-   https://aemiliusxiv.github.io/DalamudPlugins/pluginmaster.json
+   https://plugins.aemiliusxiv.com/pluginmaster.json
    ```
 2. Open the Plugin Installer (`/xlplugins`) and search for **Quiet Tips**.
 
